@@ -8,7 +8,7 @@ HOMEPAGE = "https://arches.example"
 LICENSE = "MIT"
 LIC_FILES_CHKSUM = "file://LICENSE;md5=faed9bcc3b178f3d68ef2a8a4f3ad0bc"
 
-SRC_URI = "git://github.com/soccentric-arches/Arches-Instrumentation.git;protocol=https;branch=develop"
+SRC_URI = "git://github.com/soccentric-arches/Arches-Instrumentation.git;protocol=https;branch=master"
 # Pinned, not AUTOREV. Two builds of the same release tag must produce the same
 # software, which is disqualifying to get wrong for an image with an OTA story:
 # a SWUpdate artifact built from a floating branch is not reproducible, so a
@@ -26,7 +26,7 @@ SRC_URI = "git://github.com/soccentric-arches/Arches-Instrumentation.git;protoco
 # this recipe was first written -- confirmed by an actual do_fetch
 # failure (exit code 128) the first time this SRC_URI was ever
 # actually fetched anywhere in the fleet.
-INSTR_SRCREV ?= "1a0ba392759f7b8a8bd7e4044399497260d5a761"
+INSTR_SRCREV ?= "eeade8c2750d504da29a5b53548d2c6c122ac50f"
 SRCREV = "${@d.getVar('AUTOREV') if d.getVar('ARCHES_DEV_BUILD') == '1' else d.getVar('INSTR_SRCREV')}"
 # One version for the whole suite (REQ §2). This used to read PV from
 # S/VERSION via a python expression: PV -> S -> WORKDIR -> PV (WORKDIR's own
